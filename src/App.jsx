@@ -11,9 +11,16 @@ const skills = ['React', 'JavaScript', 'HTML', 'CSS', 'Android', 'Git & GitHub',
 const reveal = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: .5 } } }
 
 export default function App() {
-  const [dark, setDark] = useState(false)
+  const [dark, setDark] = useState(() => {
+    try { return window.localStorage.getItem('alamin-portfolio-theme') === 'dark' }
+    catch { return false }
+  })
   const [menu, setMenu] = useState(false)
   const reduceMotion = useReducedMotion()
+  useEffect(() => {
+    try { window.localStorage.setItem('alamin-portfolio-theme', dark ? 'dark' : 'light') }
+    catch { /* Theme remains available for this session if storage is blocked. */ }
+  }, [dark])
   useEffect(() => {
     if (!menu) return
     const handleKeyDown = (event) => {
